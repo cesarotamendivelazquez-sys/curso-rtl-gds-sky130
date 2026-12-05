@@ -1,4 +1,9 @@
 `timescale 1ns / 1ps
+
+// El archivo se llama semaphore.v por compatibilidad con el repo del evento;
+// el módulo se llama semaforo. Excepción de lint revisada y aceptada:
+/* verilator lint_off DECLFILENAME */
+
 // =====================================================================
 //  semaphore.v  ·  Ejemplo guía "Galletas y Postres: el camino de chips"
 //  Cápsula 2 (Churros / RTL). Este MISMO archivo alimenta los dos flujos:
@@ -36,10 +41,10 @@ module semaforo #(
     //  (la asignación trunca a CW bits automáticamente)
     always @(*) begin
         case (state)
-            S_GREEN:  limit = T_GREEN;
-            S_YELLOW: limit = T_YELLOW;
-            S_RED:    limit = T_RED;
-            default:  limit = T_RED;
+            S_GREEN:  limit = T_GREEN[CW-1:0];
+            S_YELLOW: limit = T_YELLOW[CW-1:0];
+            S_RED:    limit = T_RED[CW-1:0];
+            default:  limit = T_RED[CW-1:0];
         endcase
     end
 
